@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * SalahFlow — Islamic Green & Gold Theme
+   *
+   * Green = primary background
+   * Gold = buttons / primary actions
+   * Cream = readable text
+   * Sage = secondary text
+   */
+
+  :root,
+  [data-theme='dark'] {
+    /* Deep Islamic green background */
+    --color-ink: 11 33 25;          /* #0B2119 */
+
+    /* Dark green surfaces */
+    --color-surface: 16 45 34;      /* #102D22 */
+    --color-surface2: 24 63 49;     /* #183F31 */
+
+    /* Gold — buttons and primary accents */
+    --color-gold: 196 154 74;       /* #C49A4A */
+    --color-goldSoft: 164 125 55;   /* #A47D37 */
+
+    /* Warm ivory text */
+    --color-cream: 248 245 234;     /* #F8F5EA */
+
+    /* Soft green-gray text */
+    --color-sage: 178 201 188;      /* #B2C9BC */
+    --color-sageDim: 111 143 128;   /* #6F8F80 */
+  }
+
+  [data-theme='light'] {
+    /*
+     * Main light theme:
+     * Islamic green remains the dominant background.
+     * Gold remains the action color.
+     */
+
+    --color-ink: 23 82 59;          /* #17523B */
+
+    --color-surface: 27 96 68;      /* #1B6044 */
+    --color-surface2: 35 111 79;    /* #236F4F */
+
+    /* Gold buttons */
+    --color-gold: 196 154 74;       /* #C49A4A */
+    --color-goldSoft: 164 125 55;   /* #A47D37 */
+
+    /* Ivory text */
+    --color-cream: 248 245 234;     /* #F8F5EA */
+
+    /* Muted light green text */
+    --color-sage: 201 220 209;      /* #C9DCD1 */
+    --color-sageDim: 157 187 171;   /* #9DBBAB */
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-ink text-cream font-sans antialiased transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-cream;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-gold));
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect the user's OS-level motion preference everywhere in the app. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
